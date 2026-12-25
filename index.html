@@ -1,0 +1,500 @@
+
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>失踪的小王</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  color: #f5e9d0;
+
+  background:
+
+    radial-gradient(ellipse at 50% 20%, #49201c 0%, #170e0e 55%, #080707 100%);
+
+  font-family: "Microsoft YaHei", sans-serif;
+
+}
+
+header {
+
+  padding: 22px 15px;
+
+  text-align: center;
+
+  border-bottom: 1px solid #70402c;
+
+  letter-spacing: 5px;
+
+}
+
+header h1 { margin: 0; font-size: 27px; }
+
+header p { color: #b99b7c; font-size: 11px; letter-spacing: 3px; }
+
+main {
+
+  width: min(680px, 92%);
+
+  margin: 35px auto;
+
+}
+
+.scene {
+
+  min-height: 240px;
+
+  border: 1px solid #79503a;
+
+  border-radius: 12px;
+
+  padding: 35px 22px;
+
+  text-align: center;
+
+  background: linear-gradient(145deg, #271716, #100e0d);
+
+  box-shadow: 0 15px 50px #0009;
+
+}
+
+.scene-icon { font-size: 65px; margin: 8px; }
+
+h2 { color: #e8b66e; letter-spacing: 2px; }
+
+.story {
+
+  line-height: 2;
+
+  color: #d6c7b3;
+
+  text-align: left;
+
+  white-space: pre-line;
+
+  margin: 22px 0;
+
+}
+
+button {
+
+  background: #9d4229;
+
+  color: white;
+
+  border: 1px solid #d17b4d;
+
+  border-radius: 7px;
+
+  padding: 12px 20px;
+
+  margin: 6px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: .2s;
+
+}
+
+button:hover { background: #c36539; transform: translateY(-2px); }
+
+button.secondary { background: #29201c; border-color: #76583e; }
+
+input {
+
+  width: 180px;
+
+  max-width: 80%;
+
+  padding: 12px;
+
+  border-radius: 6px;
+
+  border: 1px solid #b77a50;
+
+  background: #100d0b;
+
+  color: white;
+
+  text-align: center;
+
+  font-size: 20px;
+
+  letter-spacing: 5px;
+}
+  #message {
+
+  color: #e8bd7c;
+
+  min-height: 25px;
+
+  margin-top: 12px;
+
+}
+
+.progress {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #9e8770;
+
+  font-size: 12px;
+
+  margin-bottom: 12px;
+
+}
+
+.note {
+
+  border-left: 3px solid #c18a4e;
+
+  background: #33251b;
+
+  padding: 12px;
+
+  text-align: left;
+
+  color: #f0d6a8;
+
+  margin: 15px 0;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #806e5e;
+
+  font-size: 12px;
+
+  padding: 25px;
+
+}
+
+.hidden { display: none; }
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>失踪的小王</h1>
+
+  <p>THE MISSING XIAOWANG</p>
+
+</header>
+
+<main>
+
+  <div class="progress">
+
+    <span id="level">序章</span>
+
+    <span>一个关于薯条的故事</span>
+
+  </div>
+
+  <section class="scene">
+
+    <div class="scene-icon" id="icon">🍟</div>
+
+    <h2 id="title">失踪的小王</h2>
+
+    <div class="story" id="story">
+
+      小王是一个非常喜欢吃薯条的人。
+
+      今天晚上，他决定去麦当劳买一份薯条。
+
+      但他不知道，今晚会发生一件奇怪的事情……
+
+    </div>
+
+    <div id="clue" class="note hidden"></div>
+
+    <div id="controls">
+
+      <button onclick="nextScene()">开始探索</button>
+
+    </div>
+
+    <div id="message"></div>
+
+  </section>
+
+</main>
+
+<footer>一个小小的解密游戏 · 请仔细观察每一个细节</footer>
+<script>
+
+let stage = 0;
+
+let clueFound = false;
+
+const icon = document.getElementById("icon");
+
+const title = document.getElementById("title");
+
+const story = document.getElementById("story");
+
+const controls = document.getElementById("controls");
+
+const clue = document.getElementById("clue");
+
+const message = document.getElementById("message");
+
+const level = document.getElementById("level");
+
+function show(name, emoji, text, number) {
+
+  title.textContent = name;
+
+  icon.textContent = emoji;
+
+  story.textContent = text;
+
+  level.textContent = number;
+
+  clue.classList.add("hidden");
+
+  clueFound = false;
+
+  message.textContent = "";
+
+}
+
+function nextScene() {
+
+  stage = 1;
+
+  counter();
+
+}
+
+function counter() {
+
+  show("第一幕：空无一人的柜台", "🏪",
+
+    "小王推开门走了进去。\n\n奇怪，店里竟然一个人也没有。\n柜台上的灯还亮着，收银机似乎没有关闭。\n\n旁边有一张被遗落的订单小票。",
+
+    "第一关 / 柜台");
+
+  controls.innerHTML = `
+
+    <button onclick="inspectReceipt()">检查订单小票</button>
+
+    <div id="puzzle" class="hidden">
+
+      <div class="note">
+
+        订单内容：<br>
+
+        薯条 × 2<br>
+
+        可乐 × 5<br>
+
+        汉堡 × 1<br>
+
+        冰淇淋 × 2<br><br>
+
+        请按照小票上的顺序输入四位数字。
+
+      </div>
+
+      <input id="answer" placeholder="输入密码" maxlength="4">
+
+      <br><button onclick="check( '2512', uniform)">确认密码</button>
+
+    </div>`;
+
+}
+
+function inspectReceipt() {
+
+  document.getElementById("puzzle").classList.remove("hidden");
+
+  message.textContent = "你发现了订单上的数字……";}
+  function check(correct, success) {
+
+  const value = document.getElementById("answer").value.trim();
+
+  if (value === correct) {
+
+    message.textContent = "密码正确！线索解开了。";
+
+    setTimeout(success, 700);
+
+  } else {
+
+    message.textContent = "密码不对，再仔细看看线索。";
+
+  }
+
+}
+
+function uniform() {
+
+  stage = 2;
+
+  show("第二幕：神秘的员工服", "👕",
+
+    "小王走向柜台后面的员工区域。\n\n椅子上挂着一套员工制服。\n衣服口袋里似乎有一张纸条。\n\n这套制服的主人究竟去了哪里？",
+
+    "第二关 / 员工区域");
+
+  controls.innerHTML = `
+
+    <button onclick="inspectUniform()">检查制服口袋</button>
+
+    <div id="uniformClue" class="hidden">
+
+      <div class="note">
+
+        纸条上写着：<br><br>
+
+        「如果听见厕所传来敲门声，<br>
+
+        请记住：短、短、短、长。<br>
+
+        短声代表1，长声代表2。」
+
+      </div>
+
+      <button onclick="hallway()">前往厕所走廊</button>
+
+    </div>`;
+
+}
+
+function inspectUniform() {
+
+  document.getElementById("uniformClue").classList.remove("hidden");
+
+  message.textContent = "找到了一张神秘纸条。";
+
+}
+
+function hallway() {
+
+  stage = 3;
+
+  show("第三幕：奇怪的敲门声", "🚪",
+
+    "走廊里非常安静。\n\n突然，厕所方向传来一阵声音：\n\n咚、咚、咚……咚——\n\n小王想起了纸条上的提示。\n短声代表1，长声代表2。\n这串声音代表什么数字？",
+
+    "第三关 / 走廊");
+
+  controls.innerHTML = `
+
+    <input id="answer" placeholder="输入密码" maxlength="4">
+
+    <br><button onclick="check('1112', restroom)">打开厕所门</button>`;
+
+}
+
+function restroom() {
+
+  stage = 4;
+
+  show("第四幕：厕所里的声音", "🚻",
+
+    "小王终于推开了厕所门。\n\n里面一片漆黑。\n他小声问道：「有人吗？」\n\n突然，最里面的隔间传来一个虚弱的声音：\n「有人……救命啊……」\n\n小王决定过去看看。",
+
+    "第四关 / 厕所");
+
+  controls.innerHTML = `
+
+    <button onclick="findEmployee()">寻找声音来源</button>`;
+
+}
+
+function findEmployee() {
+
+  stage = 5;
+
+  show("第五幕：失踪的员工", "😵",
+
+    "小王发现，一个员工正在厕所里面求助。\n\n员工：终于有人来了！\n小王：你怎么会在这里？整个店的人都去哪了？\n\n员工：其实……",
+
+    "第五关 / 真相");
+
+  controls.innerHTML = `
+
+    <button onclick="revealTruth()">听听员工解释</button>`;}
+  
+
+function revealTruth() {
+
+  show("真相大白", "💡",
+
+    "员工：今天店里突然断电了，厕所特别黑。\n\n我本来想出来，结果没看清路，一不小心掉进了坑里……\n\n小王：所以你一直没出来？\n\n员工：是的……太尴尬了，不好意思出来。\n\n小王沉默了三秒。",
+
+    "最终章 / 真相");
+
+  controls.innerHTML = `
+
+    <button onclick="ending()">继续对话</button>`;
+
+}
+
+function ending() {
+
+  show("最终结局：薯条自由！", "🍟",
+
+    "员工：谢谢你救了我！为了感谢你，我决定送你100份薯条！\n\n小王：100份？！\n\n那一刻，小王终于明白了。\n\n原来今晚的冒险，是值得的。\n\n恭喜你，成功解开了失踪之谜！",
+
+    "END / HAPPY ENDING");
+
+  controls.innerHTML = `
+
+    <h2 style="font-size:30px">🍟 × 100</h2>
+
+    <button onclick="restart()">再玩一次</button>`;
+
+}
+
+function restart() {
+
+  stage = 0;
+
+  show("失踪的小王", "🍟",
+
+    "小王是一个非常喜欢吃薯条的人。\n\n今天晚上，他决定去麦当劳买一份薯条。\n但他不知道，今晚会发生一件奇怪的事情……",
+
+    "序章");
+
+  controls.innerHTML = `
+
+    <button onclick="nextScene()">开始探索</button>`;
+
+}
+
+</script>
+
+</body>
+
+</html>
